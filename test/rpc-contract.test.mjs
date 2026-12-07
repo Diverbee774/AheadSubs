@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { parseRequest } from '../src/rpc-contract.ts';
+assert.throws(() => parseRequest('mt', { providerRevision: 1, target: '中文', texts: new Array(1) }), /无效/);
+assert.throws(() => parseRequest('asr', { providerRevision: 1, buf: { [Symbol.toStringTag]: 'ArrayBuffer', byteLength: 1 } }), /音频/);
+const input = new Uint8Array([9, 1, 2, 8]);
+const result = parseRequest('asr', { providerRevision: 1, buf: input.subarray(1, 3) });
+assert.equal(result.op, 'asr'); assert.deepEqual([...new Uint8Array(result.payload.buf)], [1, 2]);
+assert.throws(() => parseRequest('__proto__', {}), /不支持/);
+assert.throws(() => parseRequest('providers', { action: 'set', apiKey: 'fake' }), /未知字段/);
+console.log('PASS: RPC unknown边界/稀疏数组/伪buffer/精确复制view/禁止页面改密钥');

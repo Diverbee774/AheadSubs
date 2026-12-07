@@ -1,0 +1,31 @@
+{
+  "name": "aheadsubs",
+  "private": true,
+  "version": "2.0.0-beta.3",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node build.mjs",
+    "test": "node test/run.mjs",
+    "serve": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.9.0"
+  },
+  "description": "AI subtitles ahead of playback: local and cloud ASR and translation userscript.",
+  "license": "MIT",
+  "author": "Diverbee774",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Diverbee774/AheadSubs.git"
+  },
+  "homepage": "https://github.com/Diverbee774/AheadSubs",
+  "bugs": {
+    "url": "https://github.com/Diverbee774/AheadSubs/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

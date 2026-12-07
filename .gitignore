@@ -1,0 +1,20 @@
+node_modules/
+coverage/
+validation/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.user.local.*
+.DS_Store
+Thumbs.db
+# Keep only the reproducible public installers under dist.
+dist/*
+!dist/aheadsubs.user.js
+!dist/aheadsubs.meta.js

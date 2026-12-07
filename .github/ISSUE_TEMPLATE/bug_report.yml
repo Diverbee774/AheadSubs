@@ -1,0 +1,29 @@
+name: Bug report / 问题反馈
+description: Report a reproducible problem without credentials or private media.
+body:
+  - type: markdown
+    attributes:
+      value: "请勿提交 API Key、Authorization、私人视频链接、完整字幕或原始配置。安全问题请先看 SECURITY.md。"
+  - type: input
+    id: version
+    attributes:
+      label: AheadSubs version
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and userscript manager / 浏览器及脚本管理器
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and expected/actual behavior / 复现步骤与预期、实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Reviewed, redacted diagnostic summary / 已检查的脱敏诊断
+      description: Remove any remaining credentials, private addresses or media content before submitting.
