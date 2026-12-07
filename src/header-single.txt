@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AheadSubs · AI 字幕（Beta）
 // @namespace    https://github.com/Diverbee774/AheadSubs
-// @version      2.0.0-beta.3
+// @version      2.0.0-beta.4
 // @description  提前识别和翻译网页视频音频，支持自建与云端 OpenAI 兼容服务
 // @author       Diverbee774
 // @license      MIT

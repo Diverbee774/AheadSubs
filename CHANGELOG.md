@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-beta.4 — Sentence timestamp compatibility
+
+- 句级ASR结果有有效segments时，忽略未返回或为null的words；同样支持words有效而segments为null。
+- 仍拒绝只有全文、两种时间戳都缺失或实际时间戳结构无效的响应，不伪造字幕时间。
+- 补充可选null字段、静音空数组和异常时间戳的离线回归。
+
 ## 2.0.0-beta.3 — First public beta
 
 - 从本地TypeScript测试版整理为可独立构建、测试和安装的公开项目。

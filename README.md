@@ -2,7 +2,7 @@
 
 **在播放前准备好原文和译文。** AheadSubs 是一个 TypeScript 编写的浏览器用户脚本：捕获网页 MSE 播放器正在缓冲的音频，调用用户配置的语音识别与翻译服务，再按视频时间显示字幕。
 
-> **Beta：`2.0.0-beta.3`。** 适合愿意反馈问题的用户，不保证兼容所有网站、浏览器或供应商。需自行配置服务；云端 API 可能产生费用。不是视频下载器，也不提供免费公共识别服务器。
+> **Beta：`2.0.0-beta.4`。** 适合愿意反馈问题的用户，不保证兼容所有网站、浏览器或供应商。需自行配置服务；云端 API 可能产生费用。不是视频下载器，也不提供免费公共识别服务器。
 
 [**安装 AheadSubs 用户脚本**](https://raw.githubusercontent.com/Diverbee774/AheadSubs/main/dist/aheadsubs.user.js) · [使用说明](docs/USAGE.md) · [已知限制](docs/KNOWN_ISSUES.md) · [隐私与安全](PRIVACY.md) · [反馈问题](https://github.com/Diverbee774/AheadSubs/issues)
 

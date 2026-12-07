@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AheadSubs · AI 字幕（Beta）
 // @namespace    https://github.com/Diverbee774/AheadSubs
-// @version      2.0.0-beta.3
+// @version      2.0.0-beta.4
 // @description  提前识别和翻译网页视频音频，支持自建与云端 OpenAI 兼容服务
 // @author       Diverbee774
 // @license      MIT
@@ -991,7 +991,7 @@
   }
 
   // src/version.ts
-  var VERSION = "2.0.0-beta.3";
+  var VERSION = "2.0.0-beta.4";
   var CHANNEL = "__pretrans_rpc_ts_v2";
 
   // src/overlay.ts
@@ -2883,8 +2883,8 @@
     let count = 0;
     for (const field of ["segments", "words"]) {
       const records = data[field];
-      if (records === void 0) continue;
-      if (!Array.isArray(records)) throw providerError("ASR 时间戳字段必须为数组");
+      if (records === void 0 || records === null) continue;
+      if (!Array.isArray(records)) throw providerError("ASR " + field + " 时间戳字段必须为数组");
       hasArray = true;
       if (field === "segments") result.segments = [];
       else result.words = [];
@@ -5003,7 +5003,7 @@
   }
 
   // src/version.ts
-  var VERSION = "2.0.0-beta.3";
+  var VERSION = "2.0.0-beta.4";
   var CHANNEL = "__pretrans_rpc_ts_v2";
 
   // src/overlay.ts

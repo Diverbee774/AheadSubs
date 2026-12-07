@@ -261,8 +261,10 @@ function validateASR(data: unknown): AsrResult {
   let count = 0;
   for (const field of ['segments', 'words']) {
     const records: unknown = data[field];
-    if (records === undefined) continue;
-    if (!Array.isArray(records)) throw providerError('ASR 时间戳字段必须为数组');
+    // Providers may serialize an unrequested timestamp granularity as null.
+    // Missing/null is optional; at least one actual timestamp array is still required below.
+    if (records === undefined || records === null) continue;
+    if (!Array.isArray(records)) throw providerError('ASR ' + field + ' 时间戳字段必须为数组');
     hasArray = true;
     if (field === 'segments') result.segments = [];
     else result.words = [];

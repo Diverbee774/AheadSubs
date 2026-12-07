@@ -89,6 +89,27 @@ await test('OpenAI compatible provider API — offline only', async (t) => {
       assert.equal(calls.length, 2);
     });
 
+    await t.test('ASR accepts null for unused granularity without inventing timing arrays', async () => {
+      const segmentResponse = { ...speech, words: null };
+      const wordResponse = { text: 'Hello', segments: null, words: [{ start: 0, end: 1.25, word: 'Hello' }] };
+      mockGM([segmentResponse, wordResponse, { text: '', segments: [], words: null }]);
+      assert.deepEqual(await asr(audio({ timestamps: 'segment' })), speech);
+      assert.deepEqual(calls[0].data.getAll('timestamp_granularities[]'), ['segment']);
+      assert.deepEqual(await asr(audio()), { text: 'Hello', words: wordResponse.words });
+      assert.deepEqual(await asr(audio({ timestamps: 'segment' })), { text: '', segments: [] });
+      for (const response of [
+        { text: 'Hello', segments: null, words: null },
+        { text: '', segments: null, words: null },
+        { text: 'Hello', segments: [], words: null },
+        { ...speech, words: {} },
+        { ...speech, words: '[]' },
+        { ...speech, words: [{ start: '0', end: 1, word: 'Hello' }] },
+      ]) {
+        mockGM([response]);
+        await assert.rejects(asr(audio({ timestamps: 'segment' })), configError);
+      }
+    });
+
     await t.test('ASR validates finite relative seconds, schema and missing timestamp support', async () => {
       const words = { words: [{ start: 0, end: 0.5, word: 'Hi' }] };
       mockGM([words, { text: '', segments: [], words: [] }]);
